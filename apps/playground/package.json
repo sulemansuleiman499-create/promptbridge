@@ -1,0 +1,30 @@
+{
+  "name": "@promptbridge/playground",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "npm --prefix ../.. run build",
+    "prebuild": "npm --prefix ../.. run build",
+    "pretypecheck": "npm --prefix ../.. run build && next typegen",
+    "pretest": "npm --prefix ../.. run build",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "promptbridge": "0.1.0",
+    "promptbridge-react": "0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

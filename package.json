@@ -1,0 +1,29 @@
+{
+  "name": "promptbridge-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/core",
+    "packages/react",
+    "apps/playground"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=packages/core && npm run build --workspace=packages/react",
+    "build:core": "npm run build --workspace=packages/core",
+    "build:react": "npm run build --workspace=packages/react",
+    "build:playground": "npm run build --workspace=apps/playground",
+    "test": "npm run build:core && npm run test --workspace=packages/core && npm run test --workspace=packages/react",
+    "test:playground": "npm run test --workspace=apps/playground",
+    "typecheck": "npm run build:core && npm run typecheck --workspace=packages/core && npm run typecheck --workspace=packages/react",
+    "typecheck:playground": "npm run typecheck --workspace=apps/playground",
+    "typecheck:examples": "npm run build && tsc -p examples/tsconfig.json --noEmit",
+    "verify": "npm run build && npm run typecheck && npm test && npm run test:playground && npm run typecheck:playground && npm run typecheck:examples && npm run build:playground"
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
